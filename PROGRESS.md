@@ -1,6 +1,6 @@
 # Progress
 - [x] 1. Setup, Git, README
-- [ ] 2. Dependencies and configuration
+- [x] 2. Dependencies and configuration
 - [ ] 3. Raw ingestion
 - [ ] 4. Cleaning
 - [ ] 5. Fact and lookup tables

@@ -1,0 +1,14 @@
+# database
+duckdb==2.0.1
+# tables
+pandas==3.1.2
+# geospatial
+geopandas==1.2.1
+pyogrio==0.13.0
+shapely==2.2.0
+pyproj==3.7.0
+# map and district name matching
+matplotlib==3.11.2
+rapidfuzz==3.14.7
+# tests
+pytest==9.2.0
