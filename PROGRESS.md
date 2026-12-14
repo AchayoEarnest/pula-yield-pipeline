@@ -1,7 +1,7 @@
 # Progress
 - [x] 1. Setup, Git, README
 - [x] 2. Dependencies and configuration
-- [ ] 3. Raw ingestion
+- [x] 3. Raw ingestion
 - [ ] 4. Cleaning
 - [ ] 5. Fact and lookup tables
 - [ ] 6. Quality checks
