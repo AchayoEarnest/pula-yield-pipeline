@@ -1,5 +1,7 @@
 # AI usage
 
+I used Claude throughout. It produced a working draft, and I am rebuilding it step by step so that I can test, understand and explain it.
+
 
 | Milestone | Where Claude helped | What I changed | How I checked it |
 |---|---|---|---|
