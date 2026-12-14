@@ -22,7 +22,7 @@ def load_raw(con: duckdb.DuckDBPyConnection, csv_path: Path) -> int:
         "SELECT row_number() OVER () AS _row_num, * "
         "FROM read_csv(?, header=true, all_varchar=true, delim=',', quote='\"')",
         [str(csv_path)])
-    return con.execute("SELECT count(*) FROM raw_crop").fetchone()[0]
+    return con.execute("SELECT count(*) FROM raw_crop").fetchall()[0][0]
 
 
 def main() -> None:
