@@ -1,0 +1,81 @@
+method,state_name,district_name,shapeName
+fuzzy,Andaman And Nicobar Islands,South Andamans,South Andaman
+alias,Andhra Pradesh,Kadapa,Kadapa(YSR)
+alias,Andhra Pradesh,Spsr Nellore,Sri Potti Sriramulu Nellore
+fuzzy,Andhra Pradesh,Visakhapatanam,Visakhapatnam
+alias,Assam,Kamrup Metro,Kamrup Metropolitan
+alias,Assam,Marigaon,Morigaon
+fuzzy,Bihar,Purbi Champaran,Purba Champaran
+fuzzy,Chhattisgarh,Bemetara,Bemetra
+alias,Chhattisgarh,Dantewada,Dakshin Bastar Dantewada
+fuzzy,Chhattisgarh,Gariyaband,Gariaband
+alias,Chhattisgarh,Kabirdham,Kabeerdham
+alias,Chhattisgarh,Kanker,Uttar Bastar Kanker
+alias,Chhattisgarh,Korea,Koriya
+alias,Gujarat,Dang,The Dangs
+fuzzy,Jammu And Kashmir,Bandipora,Bandipore
+fuzzy,Jammu And Kashmir,Baramulla,Baramula
+alias,Jammu And Kashmir,Poonch,Punch
+alias,Jammu And Kashmir,Rajauri,Rajouri
+alias,Jammu And Kashmir,Shopian,Shupiyan
+alias,Jharkhand,East Singhbum,Purbi Singhbhum
+alias,Jharkhand,Koderma,Kodarma
+fuzzy,Jharkhand,Sahebganj,Sahibganj
+alias,Jharkhand,West Singhbhum,Pashchimi Singhbhum
+alias,Karnataka,Bengaluru Urban,Bangalore
+fuzzy,Karnataka,Chikballapur,Chikkaballapura
+fuzzy,Karnataka,Dakshin Kannad,Dakshina Kannada
+fuzzy,Karnataka,Davangere,Davanagere
+fuzzy,Karnataka,Uttar Kannad,Uttara Kannada
+alias,Madhya Pradesh,Agar Malwa,Agar
+alias,Madhya Pradesh,Khandwa,Khandwa (East Nimar)
+alias,Madhya Pradesh,Khargone,Khargone (West Nimar)
+alias,Madhya Pradesh,Narsinghpur,Narsimhapur
+fuzzy,Maharashtra,Ahmednagar,Ahmadnagar
+alias,Maharashtra,Beed,Bid
+fuzzy,Maharashtra,Buldhana,Buldana
+fuzzy,Maharashtra,Gondia,Gondiya
+alias,Maharashtra,Raigad,Raigarh
+alias,Odisha,Boudh,Baudh
+alias,Odisha,Deogarh,Debagarh
+fuzzy,Odisha,Nabarangpur,Nabarangapur
+alias,Odisha,Sonepur,Subarnapur
+alias,Puducherry,Pondicherry,Puducherry
+fuzzy,Punjab,Firozepur,Firozpur
+alias,Punjab,Nawanshahr,Shahid Bhagat Singh Nagar
+alias,Punjab,S.A.S Nagar,Sahibzada Ajit Singh Nagar
+alias,Rajasthan,Chittorgarh,Chittaurgarh
+alias,Rajasthan,Dholpur,Dhaulpur
+fuzzy,Rajasthan,Jalore,Jalor
+fuzzy,Rajasthan,Jhunjhunu,Jhunjhunun
+alias,Tamil Nadu,Kanchipuram,Kancheepuram
+alias,Tamil Nadu,Tuticorin,Thoothukkudi
+fuzzy,Tamil Nadu,Villupuram,Viluppuram
+fuzzy,Telangana,Hyderabad,Hydrabad
+fuzzy,Telangana,Mahbubnagar,Mahabubnagar
+fuzzy,Telangana,Rangareddi,Rangareddy
+alias,Tripura,Sepahijala,Sipahijula
+alias,Tripura,Unakoti,Unokoti
+alias,Uttar Pradesh,Amroha,Jyotiba Phule Nagar
+alias,Uttar Pradesh,Hathras,Mahamaya Nagar
+alias,Uttar Pradesh,Kasganj,Kanshiram Nagar
+fuzzy,Uttar Pradesh,Maharajganj,Mahrajganj
+fuzzy,Uttar Pradesh,Sant Kabeer Nagar,Sant Kabir Nagar
+alias,Uttar Pradesh,Sant Ravidas Nagar,Sant Ravidas Nagar (Bhadohi)
+fuzzy,Uttar Pradesh,Shamli,Samli
+fuzzy,Uttar Pradesh,Shravasti,Shrawasti
+fuzzy,Uttarakhand,Haridwar,Hardwar
+alias,Uttarakhand,Pauri Garhwal,Garhwal
+fuzzy,Uttarakhand,Udam Singh Nagar,Udham Singh Nagar
+alias,West Bengal,24 Paraganas North,North Twenty Four Parganas
+alias,West Bengal,24 Paraganas South,South Twenty Four Parganas
+fuzzy,West Bengal,Bardhaman,Barddhaman
+alias,West Bengal,Coochbehar,Koch Bihar
+alias,West Bengal,Darjeeling,Darjiling
+alias,West Bengal,Dinajpur Dakshin,Dakshin Dinajpur
+alias,West Bengal,Dinajpur Uttar,Uttar Dinajpur
+alias,West Bengal,Hooghly,Hugli
+alias,West Bengal,Howrah,Haora
+alias,West Bengal,Medinipur East,Purba Medinipur
+alias,West Bengal,Medinipur West,Paschim Medinipur
+fuzzy,West Bengal,Purulia,Puruliya

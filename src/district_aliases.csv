@@ -1,0 +1,51 @@
+# Renames and transliterations, proposed with AI help. Spot-check against the Local Government Directory.
+state_name,district_name,polygon_name
+Andhra Pradesh,Kadapa,Kadapa(YSR)
+Andhra Pradesh,Spsr Nellore,Sri Potti Sriramulu Nellore
+Assam,Kamrup Metro,Kamrup Metropolitan
+Assam,Marigaon,Morigaon
+Chhattisgarh,Dantewada,Dakshin Bastar Dantewada
+Chhattisgarh,Kabirdham,Kabeerdham
+Chhattisgarh,Kanker,Uttar Bastar Kanker
+Chhattisgarh,Korea,Koriya
+Gujarat,Dang,The Dangs
+Jammu And Kashmir,Poonch,Punch
+Jammu And Kashmir,Rajauri,Rajouri
+Jammu And Kashmir,Shopian,Shupiyan
+Jharkhand,East Singhbum,Purbi Singhbhum
+Jharkhand,Koderma,Kodarma
+Jharkhand,West Singhbhum,Pashchimi Singhbhum
+Karnataka,Bengaluru Urban,Bangalore
+Madhya Pradesh,Agar Malwa,Agar
+Madhya Pradesh,Khandwa,Khandwa (East Nimar)
+Madhya Pradesh,Khargone,Khargone (West Nimar)
+Madhya Pradesh,Narsinghpur,Narsimhapur
+Maharashtra,Beed,Bid
+Maharashtra,Raigad,Raigarh
+Odisha,Boudh,Baudh
+Odisha,Deogarh,Debagarh
+Odisha,Sonepur,Subarnapur
+Puducherry,Pondicherry,Puducherry
+Punjab,Nawanshahr,Shahid Bhagat Singh Nagar
+Punjab,S.A.S Nagar,Sahibzada Ajit Singh Nagar
+Rajasthan,Chittorgarh,Chittaurgarh
+Rajasthan,Dholpur,Dhaulpur
+Tamil Nadu,Kanchipuram,Kancheepuram
+Tamil Nadu,Tuticorin,Thoothukkudi
+Tripura,Sepahijala,Sipahijula
+Tripura,Unakoti,Unokoti
+Uttar Pradesh,Amroha,Jyotiba Phule Nagar
+Uttar Pradesh,Hathras,Mahamaya Nagar
+Uttar Pradesh,Kasganj,Kanshiram Nagar
+Uttar Pradesh,Sant Ravidas Nagar,Sant Ravidas Nagar (Bhadohi)
+Uttarakhand,Pauri Garhwal,Garhwal
+West Bengal,24 Paraganas North,North Twenty Four Parganas
+West Bengal,24 Paraganas South,South Twenty Four Parganas
+West Bengal,Coochbehar,Koch Bihar
+West Bengal,Darjeeling,Darjiling
+West Bengal,Dinajpur Dakshin,Dakshin Dinajpur
+West Bengal,Dinajpur Uttar,Uttar Dinajpur
+West Bengal,Hooghly,Hugli
+West Bengal,Howrah,Haora
+West Bengal,Medinipur East,Purba Medinipur
+West Bengal,Medinipur West,Paschim Medinipur

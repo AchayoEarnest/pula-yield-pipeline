@@ -3,6 +3,8 @@ import logging
 import re
 import unicodedata
 
+from pathlib import Path
+
 import duckdb
 import geopandas as gpd
 import pandas as pd
@@ -13,6 +15,14 @@ from src import config
 log = logging.getLogger(__name__)
 EQUAL_AREA = "EPSG:6933"
 FUZZY_MIN, FUZZY_MARGIN = 88, 5   # judgement calls: minimum score, and lead over the runner-up
+ALIASES = Path(__file__).with_name("district_aliases.csv")
+# Districts that were split into several polygons: matching one part would be wrong.
+SPLIT = {("assam", "karbianglong"), ("telangana", "warangal")}
+# States reorganised after the crop records were compiled: also search the successor or parent.
+ALSO_SEARCH = {"jammuandkashmir": ["ladakh"], "andhrapradesh": ["telangana"],
+               "telangana": ["andhrapradesh"], "puducherry": ["andhrapradesh"],
+               "dadraandnagarhaveli": ["dadraandnagarhavelianddamananddiu"],
+               "damananddiu": ["dadraandnagarhavelianddamananddiu"]}
 
 
 def norm(name: str) -> str:
@@ -32,13 +42,16 @@ def load_polygons() -> gpd.GeoDataFrame:
     return adm2[["shapeID", "shapeName", "state", "geometry"]]
 
 
-def match_one(state: str, district: str, polys: pd.DataFrame) -> dict:
-    """Exact name, then a strict fuzzy match, both within the same state."""
+def match_one(state: str, district: str, polys: pd.DataFrame, aliases: dict | None = None) -> dict:
+    """Exact name, then a reviewed alias, then a strict fuzzy match, all within the same state."""
     s, d = norm(state), norm(district)
-    pool = polys[polys.skey == s]
-    hit = pool[pool.dkey == d]
+    pool = polys[polys.skey.isin([s, *ALSO_SEARCH.get(s, [])])]
+    if (s, d) in SPLIT:
+        return {"reason": "district was split into several polygons; matching one part would be wrong"}
+    target = (aliases or {}).get((s, d), d)
+    hit = pool[pool.dkey == target]
     if len(hit) == 1:
-        return {"shapeID": hit.shapeID.iat[0], "method": "exact"}
+        return {"shapeID": hit.shapeID.iat[0], "method": "alias" if target != d else "exact"}
     if len(hit) > 1:
         return {"reason": "several polygons share this name"}
     scored = sorted(((fuzz.ratio(d, k), k, i) for k, i in zip(pool.dkey, pool.shapeID)), reverse=True)
@@ -57,7 +70,11 @@ def match_one(state: str, district: str, polys: pd.DataFrame) -> dict:
 
 def match_districts(districts: pd.DataFrame, polys: gpd.GeoDataFrame) -> pd.DataFrame:
     table = polys.drop(columns="geometry").assign(skey=polys.state.map(norm), dkey=polys.shapeName.map(norm))
-    rows = [match_one(r.state_name, r.district_name, table) for r in districts.itertuples()]
+    alias_rows = pd.read_csv(ALIASES, comment="#") if ALIASES.exists() else pd.DataFrame(
+        columns=["state_name", "district_name", "polygon_name"])
+    aliases = {(norm(a.state_name), norm(a.district_name)): norm(a.polygon_name)
+               for a in alias_rows.itertuples()}
+    rows = [match_one(r.state_name, r.district_name, table, aliases) for r in districts.itertuples()]
     out = pd.concat([districts.reset_index(drop=True), pd.DataFrame(rows)], axis=1)
     for col in ("shapeID", "method", "reason"):
         if col not in out:
@@ -76,9 +93,9 @@ def main() -> None:
     unmatched = matched[matched.shapeID.isna()]
     unmatched[["state_name", "district_name", "reason"]].to_csv(
         config.REPORTS_DIR / "unmatched_districts.csv", index=False)
-    matched[matched.method == "fuzzy"].merge(polys[["shapeID", "shapeName"]], on="shapeID")[
-        ["state_name", "district_name", "shapeName"]].to_csv(
-        config.REPORTS_DIR / "fuzzy_matches.csv", index=False)
+    matched[matched.method.isin(["alias", "fuzzy"])].merge(polys[["shapeID", "shapeName"]], on="shapeID")[
+        ["method", "state_name", "district_name", "shapeName"]].to_csv(
+        config.REPORTS_DIR / "non_exact_matches.csv", index=False)
     counts = matched.method.value_counts().to_dict()
     log.info("Matched %d of %d districts (%s); %d unmatched",
              len(matched) - len(unmatched), len(matched), counts, len(unmatched))

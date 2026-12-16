@@ -31,3 +31,49 @@ def test_name_in_another_state_is_not_matched():
 
 def test_unrelated_name_is_unmatched_with_a_reason():
     assert "shapeID" not in geo.match_one("Kerala", "Zzzzz", polys())
+
+
+def test_reviewed_alias_is_used_and_labelled():
+    result = geo.match_one("Kerala", "Quilon", polys(), {("kerala", "quilon"): geo.norm("Kollam")})
+    assert result == {"shapeID": "2", "method": "alias"}
+
+
+def test_split_district_is_left_unmatched():
+    p = pd.DataFrame({"shapeID": ["9"], "shapeName": ["Warangal (U)"], "state": ["Telangana"]})
+    p["skey"], p["dkey"] = p.state.map(geo.norm), p.shapeName.map(geo.norm)
+    result = geo.match_one("Telangana", "Warangal", p, {})
+    assert "shapeID" not in result and "split" in result["reason"]
+
+
+def test_district_of_a_new_state_is_found_through_also_search():
+    p = pd.DataFrame({"shapeID": ["7"], "shapeName": ["Kargil"], "state": ["Ladakh"]})
+    p["skey"], p["dkey"] = p.state.map(geo.norm), p.shapeName.map(geo.norm)
+    assert geo.match_one("Jammu And Kashmir", "Kargil", p, {})["shapeID"] == "7"
+
+
+def test_alias_file_has_one_row_per_district():
+    rows = pd.read_csv(geo.ALIASES, comment="#")
+    assert not rows.duplicated(["state_name", "district_name"]).any()
+
+
+def test_reviewed_alias_is_used_and_labelled():
+    result = geo.match_one("Kerala", "Quilon", polys(), {("kerala", "quilon"): geo.norm("Kollam")})
+    assert result == {"shapeID": "2", "method": "alias"}
+
+
+def test_split_district_is_left_unmatched():
+    p = pd.DataFrame({"shapeID": ["9"], "shapeName": ["Warangal (U)"], "state": ["Telangana"]})
+    p["skey"], p["dkey"] = p.state.map(geo.norm), p.shapeName.map(geo.norm)
+    result = geo.match_one("Telangana", "Warangal", p, {})
+    assert "shapeID" not in result and "split" in result["reason"]
+
+
+def test_district_of_a_new_state_is_found_through_also_search():
+    p = pd.DataFrame({"shapeID": ["7"], "shapeName": ["Kargil"], "state": ["Ladakh"]})
+    p["skey"], p["dkey"] = p.state.map(geo.norm), p.shapeName.map(geo.norm)
+    assert geo.match_one("Jammu And Kashmir", "Kargil", p, {})["shapeID"] == "7"
+
+
+def test_alias_file_has_one_row_per_district():
+    rows = pd.read_csv(geo.ALIASES, comment="#")
+    assert not rows.duplicated(["state_name", "district_name"]).any()
