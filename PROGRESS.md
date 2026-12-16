@@ -7,5 +7,5 @@
 - [x] 6. Quality checks
 - [x] 7. District matching
 - [x] 8. Areas, rice layer, map
-- [ ] 9. Design document
+- [x] 9. Design document
 - [ ] 10. Final review
