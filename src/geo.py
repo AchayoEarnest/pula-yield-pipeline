@@ -39,7 +39,8 @@ def load_polygons() -> gpd.GeoDataFrame:
     points = gpd.GeoDataFrame(geometry=adm2.representative_point(), crs=EQUAL_AREA)
     joined = gpd.sjoin_nearest(points, adm1[["shapeName", "geometry"]], how="left")
     adm2["state"] = joined[~joined.index.duplicated()]["shapeName"]
-    return adm2[["shapeID", "shapeName", "state", "geometry"]]
+    adm2["land_area_ha"] = adm2.geometry.area / 10_000   # square metres to hectares, equal-area projection
+    return adm2[["shapeID", "shapeName", "state", "land_area_ha", "geometry"]]
 
 
 def match_one(state: str, district: str, polys: pd.DataFrame, aliases: dict | None = None) -> dict:
@@ -87,7 +88,8 @@ def main() -> None:
     polys = load_polygons()
     with duckdb.connect(str(config.DB_PATH)) as con:
         districts = con.execute("SELECT * FROM dim_district ORDER BY state_name, district_name").df()
-        matched = match_districts(districts, polys)
+        matched = match_districts(districts, polys).merge(
+            polys[["shapeID", "land_area_ha"]], on="shapeID", how="left")
         con.execute("CREATE OR REPLACE TABLE district_match AS SELECT * FROM matched")
     config.REPORTS_DIR.mkdir(exist_ok=True)
     unmatched = matched[matched.shapeID.isna()]
