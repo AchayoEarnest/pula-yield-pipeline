@@ -8,4 +8,4 @@
 - [x] 7. District matching
 - [x] 8. Areas, rice layer, map
 - [x] 9. Design document
-- [ ] 10. Final review
+- [x] 10. Final review
