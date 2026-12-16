@@ -10,7 +10,7 @@ A small pipeline that turns Indian district crop statistics (1997-2015) into a c
 ./run.sh
 ```
 
-It creates a virtual environment, installs the pinned libraries, runs the tests, then runs the whole pipeline. It takes about a minute once the libraries are installed. The boundary files are downloaded automatically on the first run.
+It creates a virtual environment, installs the pinned libraries, runs the tests, then runs the whole pipeline. The first run takes a few minutes (it installs the libraries and downloads about 13 MB of boundary files); later runs are faster.
 
 **Needs:** Python 3.12 (3.13 also works; 3.14 does not yet have ready-made installs for some libraries), internet access on the first run, and about 600 MB of disk (most of it the libraries).
 
