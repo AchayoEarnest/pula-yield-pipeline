@@ -77,3 +77,13 @@ def test_district_of_a_new_state_is_found_through_also_search():
 def test_alias_file_has_one_row_per_district():
     rows = pd.read_csv(geo.ALIASES, comment="#")
     assert not rows.duplicated(["state_name", "district_name"]).any()
+
+
+def test_every_failure_type_has_a_resolution():
+    reasons = ["district was split into several polygons; matching one part would be wrong",
+               "name exists only in another state (Ladakh)",
+               "spelling differs too much to accept automatically (closest: X, 80)",
+               "several polygons share this name",
+               "no similar polygon: renamed, split, merged or a data-entry error"]
+    answers = [geo.resolution(r) for r in reasons]
+    assert len(set(answers)) == len(reasons) and all(answers)

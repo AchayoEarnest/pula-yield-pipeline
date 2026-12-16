@@ -69,6 +69,19 @@ def match_one(state: str, district: str, polys: pd.DataFrame, aliases: dict | No
     return {"reason": "no similar polygon: renamed, split, merged or a data-entry error"}
 
 
+def resolution(reason: str) -> str:
+    """How to resolve each type of matching failure."""
+    if "was split" in reason:
+        return "use boundaries from the data's era, or merge the successor polygons and match to the merged area"
+    if "another state" in reason:
+        return "check for a state reorganisation, then add the successor state to ALSO_SEARCH"
+    if "spelling differs" in reason:
+        return "verify against the Local Government Directory, then add it to district_aliases.csv"
+    if "several polygons" in reason:
+        return "choose by location or by official district code"
+    return "look up renames or mergers, then add an alias; if the district no longer exists, use era boundaries"
+
+
 def match_districts(districts: pd.DataFrame, polys: gpd.GeoDataFrame) -> pd.DataFrame:
     table = polys.drop(columns="geometry").assign(skey=polys.state.map(norm), dkey=polys.shapeName.map(norm))
     alias_rows = pd.read_csv(ALIASES, comment="#") if ALIASES.exists() else pd.DataFrame(
@@ -93,7 +106,8 @@ def main() -> None:
         con.execute("CREATE OR REPLACE TABLE district_match AS SELECT * FROM matched")
     config.REPORTS_DIR.mkdir(exist_ok=True)
     unmatched = matched[matched.shapeID.isna()]
-    unmatched[["state_name", "district_name", "reason"]].to_csv(
+    unmatched = unmatched.assign(resolve=unmatched.reason.map(resolution))
+    unmatched[["state_name", "district_name", "reason", "resolve"]].to_csv(
         config.REPORTS_DIR / "unmatched_districts.csv", index=False)
     matched[matched.method.isin(["alias", "fuzzy"])].merge(polys[["shapeID", "shapeName"]], on="shapeID")[
         ["method", "state_name", "district_name", "shapeName"]].to_csv(

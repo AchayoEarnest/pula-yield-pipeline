@@ -1,3 +1,3 @@
-state_name,district_name,reason
-Assam,Karbi Anglong,district was split into several polygons; matching one part would be wrong
-Telangana,Warangal,district was split into several polygons; matching one part would be wrong
+state_name,district_name,reason,resolve
+Assam,Karbi Anglong,district was split into several polygons; matching one part would be wrong,"use boundaries from the data's era, or merge the successor polygons and match to the merged area"
+Telangana,Warangal,district was split into several polygons; matching one part would be wrong,"use boundaries from the data's era, or merge the successor polygons and match to the merged area"
