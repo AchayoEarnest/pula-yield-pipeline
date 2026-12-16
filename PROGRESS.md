@@ -6,6 +6,6 @@
 - [x] 5. Fact and lookup tables
 - [x] 6. Quality checks
 - [x] 7. District matching
-- [ ] 8. Areas, rice layer, map
+- [x] 8. Areas, rice layer, map
 - [ ] 9. Design document
 - [ ] 10. Final review
